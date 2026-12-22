@@ -183,7 +183,7 @@ hand-rolled balance arithmetic.
 | The brief            | Only `terms_hash` — SHA-256 of the agreed scope — is stored. The text itself lives wherever the parties agreed.                     |
 | The delivery         | Only `delivery_hash` — SHA-256 of the delivered artifact or its URL — is written by `mark_delivered`.                               |
 | Attestation issuance | `scripts/attest-job.ts`, run by the RepuLink authority after a job settles. Not automatic, and not part of the release transaction. |
-| RPC                  | Helius (or any RPC) for reads. No indexer, no backend, no database.                                                                 |
+| RPC                  | Public Solana devnet RPC for reads. No indexer, no backend, no database.                                                            |
 
 Hashes are commitments, not storage: the program can prove _which_ brief was
 agreed if someone produces it, but it cannot show you the brief.
@@ -267,13 +267,16 @@ cp .env.example .env
 ```
 
 ```env
-VITE_HELIUS_RPC_URL=https://devnet.helius-rpc.com/?api-key=your_helius_api_key
+VITE_HELIUS_RPC_URL=https://api.devnet.solana.com
 VITE_USDC_MINT=493AbaKC2R8VrmYz7oFWk6JD7UkMeozcfSLJcrQUc4Wj
 ```
 
 Only these two. The program ID ships inside the generated client
-(`src/generated/repulink`) and is not configurable at runtime. Get a Helius key
-at [dashboard.helius.dev](https://dashboard.helius.dev).
+(`src/generated/repulink`) and is not configurable at runtime.
+
+`VITE_HELIUS_RPC_URL` takes any devnet RPC endpoint, despite its name. Every
+`VITE_` variable ends up in the public JavaScript bundle, so never use a URL
+that contains an API key.
 
 `VITE_USDC_MINT` is any SPL mint with 6 decimals. The value above is the demo
 token the seeded jobs use — a test mint the team can issue, **not** Circle USDC.
